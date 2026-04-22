@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>발목 불안정성 검사 | idFAI + CAIT</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{--ff:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--ff);min-height:100vh;background:linear-gradient(180deg,#FAFAF8,#F0EDE6)}
+  .shell{min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .inner{width:100%;max-width:480px;padding:40px 24px;transition:all .45s cubic-bezier(.4,0,.2,1)}
+  .inner.h{opacity:0;transform:translateY(20px)}.inner.s{opacity:1;transform:translateY(0)}
+  .ib{width:80px;height:80px;border-radius:20px;background:#2D2D2D;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 8px 32px rgba(0,0,0,.12)}
+  h1{font-size:28px;font-weight:800;color:#1A1A1A;margin-bottom:8px;letter-spacing:-.03em;text-align:center}
+  h1.sm{font-size:24px}
+  .sub{font-size:15px;color:#888;line-height:1.6;text-align:center}
+  label.fl{font-size:14px;font-weight:600;color:#555;display:block;margin-bottom:8px}
+  input.tx{width:100%;padding:14px 16px;border:2px solid #E8E8E8;border-radius:12px;font-size:16px;font-family:var(--ff);outline:none;background:#fff;transition:border-color .2s}
+  input.tx:focus{border-color:#2D2D2D}
+  .ab{display:flex;gap:8px}
+  .abtn{flex:1;padding:14px 0;border:2px solid #E8E8E8;border-radius:12px;background:#fff;color:#555;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--ff);transition:all .2s}
+  .abtn.on{border-color:#2D2D2D;background:#2D2D2D;color:#fff}
+  .mc{padding:18px 20px;border:2px solid #E8E8E8;border-radius:14px;background:#fff;cursor:pointer;text-align:left;transition:all .2s;width:100%}
+  .mc:hover:not(:disabled){border-color:#2D2D2D}.mc:disabled{opacity:.5;cursor:not-allowed}
+  .mc .t{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .mc .t .i{font-size:24px}.mc .t .x{font-size:16px;font-weight:700;color:#1A1A1A}
+  .mc .d{font-size:13px;color:#888;margin:0;padding-left:36px;line-height:1.5}
+  .ib2{margin-top:24px;padding:16px;background:rgba(255,255,255,.6);border-radius:12px;border:1px solid #E8E8E8;font-size:13px;color:#999;line-height:1.7}
+  .ib2 strong{color:#666}
+  .btn{width:100%;padding:16px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:var(--ff);transition:all .2s}
+  .bp{background:#2D2D2D;color:#fff}.bp:disabled{background:#E0E0E0;color:#999;cursor:not-allowed}
+  .bs{background:#059669;color:#fff}
+  .bg{background:transparent;color:#888;border:2px solid #E8E8E8;font-size:15px;font-weight:600;padding:14px}
+  .pw{padding:0 0 20px}.pi{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;color:#8B8B8B}
+  .pb{height:4px;background:#E8E8E8;border-radius:2px}.pf{height:100%;background:linear-gradient(90deg,#2D2D2D,#555);border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+  .cb{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:12px;color:#333}
+  .qt{font-size:20px;font-weight:700;color:#1A1A1A;margin-bottom:20px;line-height:1.5;letter-spacing:-.02em}
+  .qn{color:#AAA;font-weight:400;font-size:16px;margin-right:8px}
+  .ob{display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px solid #E8E8E8;border-radius:12px;background:#fff;cursor:pointer;transition:all .2s;text-align:left;font-size:15px;font-family:var(--ff);color:#555;font-weight:400;line-height:1.4;width:100%;margin-bottom:8px}
+  .ob.sel{border-color:#2D2D2D;background:#F5F3EF;color:#1A1A1A;font-weight:600}
+  .rc{min-width:22px;height:22px;border-radius:50%;border:2px solid #CCC;display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .ob.sel .rc{border-color:#2D2D2D;background:#2D2D2D}
+  .rd{width:8px;height:8px;border-radius:50%;background:#fff;display:none}.ob.sel .rd{display:block}
+  .rsc{background:#fff;border-radius:16px;padding:24px;border:1px solid #E8E8E8;margin-bottom:16px}
+  .rsh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .rst{font-size:18px;font-weight:700;color:#1A1A1A}
+  .rbd{padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
+  .rbd.g{background:#D1FAE5;color:#047857}.rbd.r{background:#FEE2E2;color:#B91C1C}
+  .rsn{font-size:42px;font-weight:800;color:#1A1A1A;line-height:1}
+  .rsm{font-size:16px;color:#999;margin-left:4px}
+  .rb{height:8px;background:#F0F0F0;border-radius:4px;margin:12px 0;overflow:hidden}
+  .rbf{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+  .rbf.g{background:linear-gradient(90deg,#10B981,#059669)}.rbf.r{background:linear-gradient(90deg,#EF4444,#DC2626)}
+  .rdsc{font-size:14px;color:#666;line-height:1.6}
+  .dots{display:flex;justify-content:center;gap:4px;margin-top:24px;flex-wrap:wrap}
+  .dot{width:28px;height:28px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:var(--ff);display:flex;align-items:center;justify-content:center;border:1px solid #E0E0E0;background:#fff;color:#CCC}
+  .dot.c{border:2px solid #2D2D2D;color:#2D2D2D}.dot.dn{background:#2D2D2D;color:#fff;border-color:#2D2D2D}
+  .sh{position:sticky;top:0;background:rgba(250,250,248,.92);backdrop-filter:blur(12px);z-index:10;padding:16px 24px 0;max-width:480px;margin:0 auto}
+  .sr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .stl{font-size:18px;font-weight:700;color:#1A1A1A}.snm{font-size:13px;color:#999}
+  .qb{max-width:480px;margin:0 auto;padding:0 24px 120px}
+  .nb{display:flex;gap:8px;margin-top:24px}
+  .np{flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--ff);background:#fff;color:#555;border:2px solid #E8E8E8}
+  .nn{flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--ff);background:#2D2D2D;color:#fff;border:none}
+  .nn:disabled{background:#E0E0E0;color:#999;cursor:not-allowed}
+  .err{color:#DC2626;font-size:13px;margin-top:8px;text-align:center}
+  .mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}.mb28{margin-bottom:28px}.mb32{margin-bottom:32px}
+  .eb{font-size:56px;margin-bottom:16px;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script type="text/babel">
+const {useState,useEffect}=React;
+
+// ★★★ 아래 URL을 본인의 Cloudflare Worker URL로 변경하세요 ★★★
+const WORKER_URL = "https://ankle-survey.wh-lee.workers.dev";
+
+const IQ=[
+  {id:1,cat:"과거력",q:"지금까지 발목을 총 몇 번이나 삐었습니까?",opts:[{l:"0회",v:0},{l:"1회",v:1},{l:"2회",v:2},{l:"3회",v:3},{l:"4회 이상",v:4}]},
+  {id:2,cat:"과거력",q:"가장 최근에 발목을 삐었던 적은 언제입니까?",opts:[{l:"2년 이상 전",v:0},{l:"1~2년 전",v:1},{l:"6~12개월 전",v:2},{l:"1~6개월 전",v:3},{l:"1개월 미만",v:4}]},
+  {id:3,cat:"과거력",q:"최근 염좌 시 보호대, 깁스, 목발 등 의료적 처치를 받았습니까?",opts:[{l:"아니오",v:0},{l:"예",v:1}]},
+  {id:4,cat:"과거력",q:"지난 12개월 동안 발목을 총 몇 번이나 삐었습니까?",opts:[{l:"0회",v:0},{l:"1회",v:1},{l:"2회",v:2},{l:"3회",v:3},{l:"4회 이상",v:4}]},
+  {id:5,cat:"불안정성",q:"당신의 발목이 얼마나 불안정하다고 느낍니까?",opts:[{l:"전혀 느끼지 않는다",v:0},{l:"거의 느끼지 않는다",v:1},{l:"가끔 느낀다",v:2},{l:"자주 느낀다",v:3},{l:"매우 자주 느낀다",v:4}]},
+  {id:6,cat:"불안정성",q:"발목이 휘청거리거나 꺾이는(Giving way) 현상이 얼마나 자주 있습니까?",opts:[{l:"전혀 없다",v:0},{l:"1년에 1번 정도",v:1},{l:"한 달에 1번 정도",v:2},{l:"일주일에 1번 정도",v:3},{l:"하루에 1번 정도",v:4}]},
+  {id:7,cat:"불안정성",q:"발목이 휘청거리거나 꺾이려 할 때, 스스로 조절할 수 있습니까?",opts:[{l:"꺾인 적 없음",v:0},{l:"완전히 조절 가능",v:0},{l:"대체로 조절하는 편",v:1},{l:"조절 못 하는 편",v:2},{l:"전혀 조절 못함",v:3}]},
+  {id:8,cat:"기능 수준",q:"평지 걷기 등 일상 활동 중 발목이 불안정하다고 느낍니까?",opts:[{l:"전혀 느끼지 않는다",v:0},{l:"거의 느끼지 않는다",v:1},{l:"가끔 느낀다",v:2},{l:"자주 느낀다",v:3},{l:"매우 자주 느낀다",v:4}]},
+  {id:9,cat:"기능 수준",q:"달리기, 방향 전환 등 운동 중 발목이 불안정하다고 느낍니까?",opts:[{l:"전혀 느끼지 않는다",v:0},{l:"거의 느끼지 않는다",v:1},{l:"가끔 느낀다",v:2},{l:"자주 느낀다",v:3},{l:"매우 자주 느낀다",v:4}]},
+  {id:10,cat:"기능 수준",q:"현재 당신의 전반적인 발목 상태를 어떻게 생각합니까?",opts:[{l:"매우 좋음",v:0},{l:"좋음",v:1},{l:"보통",v:2},{l:"나쁨",v:3},{l:"매우 나쁨",v:4}]},
+];
+const CQ=[
+  {id:1,cat:"통증",q:"내 발목에 통증이 있다",opts:[{l:"전혀 없다",v:5},{l:"스포츠 활동 중에",v:4},{l:"평탄하지 않은 표면을 달릴 때",v:3},{l:"평탄한 표면을 달릴 때",v:2},{l:"평탄하지 않은 표면을 걸을 때",v:1},{l:"평탄한 표면을 걸을 때",v:0}]},
+  {id:2,cat:"기능적 불안정성",q:"내 발목이 불안정하다고 느낀다",opts:[{l:"전혀 없다",v:5},{l:"스포츠 활동 중 가끔 (매번은 아님)",v:4},{l:"스포츠 활동 중 자주 (거의 매번)",v:3},{l:"일상 활동 중 가끔",v:2},{l:"일상 활동 중 자주",v:0}]},
+  {id:3,cat:"기능적 불안정성",q:"급격하게 방향 전환 시, 발목이 불안정하다",opts:[{l:"전혀 없다",v:3},{l:"달릴 때 가끔",v:2},{l:"달릴 때 자주",v:1},{l:"걸을 때",v:0}]},
+  {id:4,cat:"기능적 불안정성",q:"계단을 내려갈 때, 발목이 불안정하다",opts:[{l:"전혀 없다",v:3},{l:"빨리 내려갈 때",v:2},{l:"가끔",v:1},{l:"항상",v:0}]},
+  {id:5,cat:"기능적 불안정성",q:"한 발로 서 있을 때, 발목이 불안정하다",opts:[{l:"전혀 없다",v:2},{l:"발볼(까치발)로 서 있을 때",v:1},{l:"발바닥 전체를 바닥에 대고 서 있을 때",v:0}]},
+  {id:6,cat:"기능적 불안정성",q:"다음과 같은 동작 시 발목이 불안정하다",opts:[{l:"전혀 없다",v:3},{l:"좌우로 깡충깡충 뛸 때",v:2},{l:"제자리에서 깡충깡충 뛸 때",v:1},{l:"점프할 때",v:0}]},
+  {id:7,cat:"기능적 불안정성",q:"다음과 같은 상황에서 발목이 불안정하다",opts:[{l:"전혀 없다",v:4},{l:"평탄하지 않은 곳을 달릴 때",v:3},{l:"평탄하지 않은 곳을 가볍게 뛸(조깅) 때",v:2},{l:"평탄하지 않은 곳을 걸을 때",v:1},{l:"평평한 곳을 걸을 때",v:0}]},
+  {id:8,cat:"접질림 회복력",q:"발목이 접질리기 시작할 때, 멈출 수 있다",opts:[{l:"발목을 접질린 적이 한 번도 없다",v:3},{l:"즉시 멈출 수 있다",v:3},{l:"자주 멈출 수 있다",v:2},{l:"가끔 멈출 수 있다",v:1},{l:"전혀 불가능하다",v:0}]},
+  {id:9,cat:"접질림 회복력",q:'발목을 접질린 후, "정상"으로 돌아오는 시간',opts:[{l:"발목을 접질린 적이 한 번도 없다",v:2},{l:"거의 즉시",v:2},{l:"하루 미만",v:1},{l:"1~2일",v:1},{l:"2일 이상",v:0}]},
+];
+const CC={"과거력":"#E8D5B7","불안정성":"#D4C5F9","기능 수준":"#B8E0D2","통증":"#F9D4C5","기능적 불안정성":"#C5D4F9","접질림 회복력":"#D2E8B8"};
+const CI={"과거력":"📋","불안정성":"⚠️","기능 수준":"🏃","통증":"🩹","기능적 불안정성":"🦶","접질림 회복력":"🔄"};
+const sc=(qs,a)=>{let s=0;qs.forEach((q,i)=>{if(a[i]!==undefined)s+=q.opts[a[i]].v});return s};
+
+async function saveToWorker(props){
+  const r=await fetch(WORKER_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({properties:props}),
+  });
+  const d=await r.json();
+  if(!r.ok) throw new Error(d.error||`Error ${r.status}`);
+  return d;
+}
+
+function Res({title,score,max,verdict,red,desc,rev}){
+  const pct=rev?((max-score)/max)*100:(score/max)*100;
+  return(
+    <div className="rsc">
+      <div className="rsh"><span className="rst">{title}</span><span className={`rbd ${red?"r":"g"}`}>{verdict}</span></div>
+      <div style={{marginBottom:12}}><span className="rsn">{score}</span><span className="rsm">/ {max}점</span></div>
+      <div className="rb"><div className={`rbf ${red?"r":"g"}`} style={{width:`${pct}%`}}/></div>
+      <p className="rdsc">{desc}</p>
+    </div>
+  );
+}
+
+function App(){
+  const[ph,sP]=useState("intro");
+  const[md,sM]=useState(null);
+  const[nm,sN]=useState("");
+  const[ak,sA]=useState("");
+  const[cq,sQ]=useState(0);
+  const[ia,sI]=useState({});
+  const[cl,sL]=useState({});
+  const[cr,sR]=useState({});
+  const[cs,sC]=useState("left");
+  const[vi,sV]=useState("s");
+  const[sv,sS]=useState(false);
+  const[ok,sO]=useState(false);
+  const[er,sE]=useState(null);
+  const tr=f=>{sV("h");setTimeout(()=>{f();sV("s")},280)};
+  const td=()=>new Date().toISOString().split("T")[0];
+  const rs=()=>tr(()=>{sP("intro");sM(null);sN("");sA("");sI({});sL({});sR({});sQ(0);sC("left");sO(false);sE(null)});
+  const dS=async p=>{sS(true);sE(null);try{await saveToWorker(p);sO(true)}catch(e){sE(e.message)}finally{sS(false)}};
+
+  if(ph==="intro"){
+    const rdy=nm.trim()&&ak;
+    return(
+      <div className="shell"><div className={`inner ${vi}`}>
+        <div style={{textAlign:"center",marginBottom:48}}>
+          <div className="ib">🦶</div>
+          <h1>발목 불안정성 검사</h1>
+          <p className="sub">idFAI + CAIT 통합 설문</p>
+        </div>
+        <div className="mb20"><label className="fl">선수 이름</label>
+          <input className="tx" value={nm} onChange={e=>sN(e.target.value)} placeholder="이름을 입력하세요"/>
+        </div>
+        <div className="mb28"><label className="fl">검사 대상 발목</label>
+          <div className="ab">{["왼쪽","오른쪽","양쪽"].map(s=><button key={s} className={`abtn ${ak===s?"on":""}`} onClick={()=>sA(s)}>{s}</button>)}</div>
+        </div>
+        <div className="mb16"><label className="fl" style={{marginBottom:10}}>검사 모드 선택</label>
+          <div style={{display:"flex",flexDirection:"column",gap:10}}>
+            <button className="mc" disabled={!rdy} onClick={()=>{if(rdy)tr(()=>{sM("full");sP("idfai");sQ(0)})}}>
+              <div className="t"><span className="i">📋</span><span className="x">idFAI → CAIT 순차 검사</span></div>
+              <p className="d">idFAI로 불안정성 여부 확인 후, 해당 시 CAIT로 심각도 측정</p>
+            </button>
+            <button className="mc" disabled={!rdy} onClick={()=>{if(rdy){const sd=ak==="오른쪽"?"right":"left";tr(()=>{sM("cait_only");sC(sd);sP("cait");sQ(0)})}}}>
+              <div className="t"><span className="i">🦶</span><span className="x">CAIT 단독 검사</span></div>
+              <p className="d">이미 불안정성이 확인된 선수의 현재 심각도 측정 또는 추적 평가</p>
+            </button>
+          </div>
+        </div>
+        <div className="ib2"><strong>검사 안내</strong><br/>순차 검사: idFAI(10문항) → 11점 이상 시 CAIT(9문항) 자동 진행<br/>단독 검사: CAIT(9문항)만 바로 진행<br/>결과는 노션 DB에 자동 기록됩니다</div>
+      </div></div>
+    );
+  }
+
+  if(ph==="idfai_ok"){
+    const s=sc(IQ,ia);
+    return(<div className="shell"><div className={`inner ${vi}`}>
+      <div className="eb">✅</div><h1 className="sm">idFAI 검사 완료</h1><p className="sub mb32">기능적 불안정성이 확인되지 않았습니다</p>
+      <Res title="idFAI 점수" score={s} max={35} verdict="정상" red={false} desc="총점 10점 이하로, 기능적 발목 불안정성(FAI)일 가능성이 매우 낮습니다." rev={false}/>
+      <button className={`btn ${ok?"bs":"bp"} mt16`} disabled={sv||ok} onClick={()=>dS({"선수명":nm,"검사일":td(),"검사 발목":ak,"idFAI 총점":s,"idFAI 판정":"정상 (≤10)"})}>
+        {ok?"✓ 노션에 저장 완료":sv?"저장 중...":"노션 DB에 결과 저장"}</button>
+      {er&&<p className="err">{er}</p>}
+      <button className="btn bg mt12" onClick={rs}>새 검사 시작</button>
+    </div></div>);
+  }
+
+  if(ph==="idfai_fai"){
+    const s=sc(IQ,ia);
+    return(<div className="shell"><div className={`inner ${vi}`}>
+      <div className="eb">⚠️</div><h1 className="sm">기능적 불안정성 확인</h1><p className="sub mb32">CAIT 검사로 불안정성 심각도를 측정합니다</p>
+      <Res title="idFAI 점수" score={s} max={35} verdict="FAI 의심" red={true} desc="총점 11점 이상으로, 기능적 발목 불안정성(FAI)이 의심됩니다. CAIT 검사로 심각도를 측정합니다." rev={false}/>
+      <button className="btn bp mt16" onClick={()=>{const sd=ak==="오른쪽"?"right":"left";tr(()=>{sP("cait");sC(sd);sQ(0)})}}>CAIT 검사 시작 →</button>
+    </div></div>);
+  }
+
+  if(ph==="result"){
+    const is=md==="full"?sc(IQ,ia):null;
+    const ls=sc(CQ,cl),rs2=sc(CQ,cr);
+    const bP=()=>{
+      const p={"선수명":nm,"검사일":td(),"검사 발목":ak};
+      if(is!==null){p["idFAI 총점"]=is;p["idFAI 판정"]=is>=11?"FAI 의심 (≥11)":"정상 (≤10)"}
+      if(ak==="왼쪽"||ak==="양쪽")p["CAIT 총점 (왼)"]=ls;
+      if(ak==="오른쪽"||ak==="양쪽")p["CAIT 총점 (오)"]=rs2;
+      const mn=ak==="양쪽"?Math.min(ls,rs2):ak==="왼쪽"?ls:rs2;
+      p["CAIT 판정"]=mn>=25?"정상 (≥25)":"CAI 의심 (≤24)";
+      if(md==="cait_only")p["비고"]="CAIT 단독 검사";
+      return p;
+    };
+    return(<div className="shell"><div className={`inner ${vi}`}>
+      <div className="eb">📊</div><h1 className="sm">{nm}님 검사 결과</h1>
+      <p className="sub mb32">{new Date().toLocaleDateString("ko-KR")} · {md==="full"?"순차 검사":"CAIT 단독"}</p>
+      {is!==null&&<Res title="idFAI" score={is} max={35} verdict={is>=11?"FAI 의심":"정상"} red={is>=11} desc={is>=11?"기능적 발목 불안정성이 의심됩니다.":"기능적 불안정성 소견 없음."} rev={false}/>}
+      {(ak==="왼쪽"||ak==="양쪽")&&<Res title="CAIT (왼쪽)" score={ls} max={30} verdict={ls>=25?"정상":"CAI 의심"} red={ls<25} desc={ls>=25?"왼쪽 발목 안정성 양호.":`왼쪽 만성 불안정성 의심 (${ls}/30)`} rev={true}/>}
+      {(ak==="오른쪽"||ak==="양쪽")&&<Res title="CAIT (오른쪽)" score={rs2} max={30} verdict={rs2>=25?"정상":"CAI 의심"} red={rs2<25} desc={rs2>=25?"오른쪽 발목 안정성 양호.":`오른쪽 만성 불안정성 의심 (${rs2}/30)`} rev={true}/>}
+      <button className={`btn ${ok?"bs":"bp"} mt8`} disabled={sv||ok} onClick={()=>dS(bP())}>
+        {ok?"✓ 노션에 저장 완료":sv?"저장 중...":"노션 DB에 결과 저장"}</button>
+      {er&&<p className="err">{er}</p>}
+      <button className="btn bg mt12" onClick={rs}>새 검사 시작</button>
+    </div></div>);
+  }
+
+  // ─── QUESTIONS ───
+  const isI=ph==="idfai";
+  const qs=isI?IQ:CQ;
+  const ans=isI?ia:(cs==="left"?cl:cr);
+  const setAn=(qi,oi)=>{
+    const fn=isI?sI:(cs==="left"?sL:sR);
+    fn(p=>({...p,[qi]:oi}));
+    setTimeout(()=>{if(qi<qs.length-1)tr(()=>sQ(qi+1))},380);
+  };
+  const allD=qs.every((_,i)=>ans[i]!==undefined);
+  const hdr=isI?"idFAI 검사":`CAIT 검사 (${cs==="left"?"왼쪽":"오른쪽"})`;
+  const fin=()=>{
+    if(!allD)return;
+    if(isI){const s=sc(IQ,ia);tr(()=>sP(s>=11?"idfai_fai":"idfai_ok"))}
+    else{if(cs==="left"&&ak==="양쪽")tr(()=>{sC("right");sQ(0)});else tr(()=>sP("result"))}
+  };
+  const nL=isI?"결과 확인":(cs==="left"&&ak==="양쪽"?"오른쪽 발목 검사 →":"최종 결과 확인");
+  const q=qs[cq];
+
+  return(
+    <div style={{minHeight:"100vh",background:"linear-gradient(180deg,#FAFAF8,#F0EDE6)",fontFamily:"var(--ff)"}}>
+      <div className="sh">
+        <div className="sr"><span className="stl">{hdr}</span><span className="snm">{nm}</span></div>
+        <div className="pw"><div className="pi"><span>{hdr}</span><span>{cq+1}/{qs.length}</span></div>
+          <div className="pb"><div className="pf" style={{width:`${Math.round((cq+1)/qs.length*100)}%`}}/></div></div>
+      </div>
+      <div className="qb">
+        <div style={{opacity:vi==="s"?1:0,transform:vi==="s"?"translateY(0)":"translateY(20px)",transition:"all .4s cubic-bezier(.4,0,.2,1)"}}>
+          <div className="cb" style={{background:CC[q.cat]||"#eee"}}><span>{CI[q.cat]||"📝"}</span><span>{q.cat}</span></div>
+          <h2 className="qt"><span className="qn">Q{cq+1}.</span>{q.q}</h2>
+          <div>{q.opts.map((o,oi)=>(
+            <button key={oi} className={`ob ${ans[cq]===oi?"sel":""}`} onClick={()=>setAn(cq,oi)}>
+              <div className="rc"><div className="rd"/></div>{o.l}
+            </button>
+          ))}</div>
+        </div>
+        <div className="nb">
+          {cq>0&&<button className="np" onClick={()=>tr(()=>sQ(cq-1))}>← 이전</button>}
+          {cq<qs.length-1
+            ?<button className="nn" disabled={ans[cq]===undefined} onClick={()=>{if(ans[cq]!==undefined)tr(()=>sQ(cq+1))}}>다음 →</button>
+            :<button className="nn" disabled={!allD} onClick={fin}>{nL}</button>}
+        </div>
+        <div className="dots">{qs.map((_,i)=>(
+          <button key={i} className={`dot${ans[i]!==undefined?" dn":""}${i===cq?" c":""}`} onClick={()=>tr(()=>sQ(i))}>{i+1}</button>
+        ))}</div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("app")).render(<App/>);
+</script>
+</body>
+</html>
